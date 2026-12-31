@@ -44,7 +44,7 @@ pipeline {
                   ssh graphql@sul-folio-graphql-test.stanford.edu \
                   'docker pull ghcr.io/sul-dlss/folio-graphql:main && \
                   docker rm -f \$(docker ps -a -q --filter="name=folio-graphql") && \
-                  docker run -d --env-file ./.env -p 4000:4000 --dns=10.111.7.160 --dns=8.8.8.8 --name folio-graphql ghcr.io/sul-dlss/folio-graphql:main'
+                  docker run -d --restart unless-stopped --env-file ./.env -p 127.0.0.1:4000:4000 --dns=10.111.7.160 --dns=8.8.8.8 --name folio-graphql ghcr.io/sul-dlss/folio-graphql:main'
                 """
               }
             }
@@ -76,7 +76,7 @@ pipeline {
                   ssh graphql@sul-folio-graphql-prod.stanford.edu \
                   'docker pull ghcr.io/sul-dlss/folio-graphql:latest && \
                   docker rm -f \$(docker ps -a -q --filter="name=folio-graphql") && \
-                  docker run -d --env-file ./.env -p 4000:4000 --dns=10.111.7.182 --dns=8.8.8.8 --name folio-graphql ghcr.io/sul-dlss/folio-graphql:latest'
+                  docker run -d --restart unless-stopped --env-file ./.env -p 127.0.0.1:4000:4000 --dns=10.111.7.182 --dns=8.8.8.8 --name folio-graphql ghcr.io/sul-dlss/folio-graphql:latest'
                 """
               }
             } 

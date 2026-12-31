@@ -114,7 +114,7 @@ The app is deployed as a Docker container. Github actions automatically builds t
 ssh graphql@sul-folio-graphql-test.stanford.edu \
 'docker pull suldlss/folio-graphql:latest && \
 docker rm $(docker stop $(docker ps -a -q --filter="name=folio-graphql")) && \
-docker run -d --env-file ./.env -p 4000:4000 --name folio-graphql suldlss/folio-graphql:latest'
+docker run -d --restart unless-stopped --env-file ./.env -p 127.0.0.1:4000:4000 --name folio-graphql suldlss/folio-graphql:latest'
 ```
 
 In case you want to deploy a specific tagged version of folio-graphql you can specify the version, for example:
@@ -123,7 +123,7 @@ In case you want to deploy a specific tagged version of folio-graphql you can sp
 ssh graphql@sul-folio-graphql-test.stanford.edu \
 'docker pull suldlss/folio-graphql:v2024-03-04 && \
 docker rm $(docker stop $(docker ps -a -q --filter="name=folio-graphql")) && \
-docker run -d --env-file ./.env -p 4000:4000 --name folio-graphql suldlss/folio-graphql:v2024-03-04'
+docker run -d --restart unless-stopped --env-file ./.env -p 127.0.0.1:4000:4000 --name folio-graphql suldlss/folio-graphql:v2024-03-04'
 ```
 
 Alternately, you can replay a previous deploy using the Jenkins UI.
